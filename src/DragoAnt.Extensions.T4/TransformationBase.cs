@@ -70,9 +70,10 @@ public abstract class TransformationBase
             endsWithNewline = false;
         }
 
-        // Check if the current text ends with a newline
+        // Check if the current text ends with a newline: "\n" also finds "\r\n",
+        // and the text can have other line ends than this computer
 
-        if (textToAppend!.EndsWith(Environment.NewLine, StringComparison.CurrentCulture))
+        if (textToAppend!.EndsWith("\n", StringComparison.Ordinal))
         {
             endsWithNewline = true;
         }
@@ -86,7 +87,7 @@ public abstract class TransformationBase
         }
 
         // Everywhere there is a newline in the text, add an indent after it
-        textToAppend = textToAppend.Replace(Environment.NewLine, Environment.NewLine + currentIndentField);
+        textToAppend = textToAppend.Replace("\n", "\n" + currentIndentField);
         // If the text ends with a newline, then we should strip off the indent added at the very end
         // because the appropriate indent will be added when the next time Write() is called
         if (endsWithNewline)
@@ -114,7 +115,7 @@ public abstract class TransformationBase
     /// </summary>
     public void Write(string? format, params object[] args)
     {
-        Write(string.Format(System.Globalization.CultureInfo.CurrentCulture, format ?? string.Empty, args));
+        Write(string.Format(System.Globalization.CultureInfo.InvariantCulture, format ?? string.Empty, args));
     }
 
     /// <summary>
@@ -122,7 +123,7 @@ public abstract class TransformationBase
     /// </summary>
     public void WriteLine(string? format, params object[] args)
     {
-        WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, format ?? string.Empty, args));
+        WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, format ?? string.Empty, args));
     }
 
     /// <summary>
