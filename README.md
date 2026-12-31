@@ -6,6 +6,13 @@
 dotnet add package DragoAnt.Extensions.T4
 ```
 
+## Requirements
+
+| What | Needed |
+| --- | --- |
+| .NET | `netstandard2.0`: .NET, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later |
+| IDE | one that preprocesses `.tt` files, such as Visual Studio or Rider: it writes the `.cs` file |
+
 Part of [DragoAnt](https://github.com/DragoAnt) open-source .NET libraries.
 
 ## Overview
